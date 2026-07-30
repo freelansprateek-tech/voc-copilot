@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VoC Copilot — from customer voices to a decision you can defend</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --ink:#17202E; --paper:#EAEBE6; --card:#F6F6F2; --line:#D3D5CD;
+  --marker:#EFD34D; --depth:#2C5F73; --alert:#A63D2F; --muted:#6E7885;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{background:var(--paper);color:var(--ink);font-family:Archivo,system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);}
+.mark{background:linear-gradient(180deg,transparent 58%,var(--marker) 58%,var(--marker) 94%,transparent 94%);}
+
+.top{border-bottom:1px solid var(--line);}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;}
+.logo{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:-.01em;}
+.logo i{width:9px;height:16px;background:var(--marker);display:block;border-radius:1px;}
+.topnav{display:flex;gap:24px;}
+.topnav a{font-size:13px;color:var(--muted);text-decoration:none;}
+.topnav a:hover{color:var(--ink);}
+
+.hero{padding:72px 0 60px;border-bottom:1px solid var(--line);}
+.hero h1{font-size:clamp(31px,4.6vw,50px);line-height:1.04;letter-spacing:-.032em;font-weight:600;margin:14px 0 0;max-width:15ch;}
+.hero h1 em{font-style:normal;}
+.hero .sub{font-size:16px;line-height:1.6;color:var(--muted);max-width:52ch;margin:20px 0 0;}
+.demo{display:grid;grid-template-columns:1fr 44px 1fr;align-items:center;margin-top:52px;}
+.col-label{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--muted);margin-bottom:13px;}
+.voices{display:grid;gap:8px;}
+.voice{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:11px 14px;font-family:'Source Serif 4',Georgia,serif;font-size:13.5px;line-height:1.5;opacity:0;animation:rise .55s ease forwards;}
+.voice b{display:block;font-family:'IBM Plex Mono',monospace;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:5px;}
+@keyframes rise{from{opacity:0;transform:translateY(7px);}to{opacity:1;transform:none;}}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--line);font-size:20px;}
+.verdict{background:var(--ink);color:var(--paper);border-radius:3px;padding:22px 24px;opacity:0;animation:rise .6s ease .95s forwards;}
+.verdict .vlab{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.15em;text-transform:uppercase;color:#8FA3B4;}
+.verdict h3{font-size:20px;margin:9px 0 0;font-weight:600;letter-spacing:-.015em;}
+.verdict .vrow{display:flex;gap:26px;margin:17px 0 15px;padding:14px 0;border-top:1px solid #2C3846;border-bottom:1px solid #2C3846;}
+.verdict .vn{font-family:'IBM Plex Mono',monospace;font-size:19px;font-weight:600;}
+.verdict .vn.amber{color:var(--marker);}
+.verdict .vl{font-family:'IBM Plex Mono',monospace;font-size:8.5px;letter-spacing:.13em;text-transform:uppercase;color:#8FA3B4;margin-top:3px;}
+.verdict p{font-size:13.5px;line-height:1.6;color:#C9D2D8;margin:0;}
+
+.strip{padding:52px 0;border-bottom:1px solid var(--line);}
+.strip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:26px;}
+.strip h4{font-size:15px;margin:0 0 7px;font-weight:600;}
+.strip p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:0;}
+.strip .num{font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.14em;color:var(--depth);margin-bottom:9px;}
+
+.tool{padding:56px 0 80px;}
+.toolhead{display:flex;justify-content:space-between;align-items:flex-end;gap:22px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:15px;}
+.toolhead h2{font-size:25px;margin:5px 0 0;font-weight:600;letter-spacing:-.02em;}
+.stats{display:flex;gap:26px;}
+.stat-v{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;}
+.stat-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+.tabs{display:flex;gap:2px;margin:20px 0;flex-wrap:wrap;}
+.tab{font-family:inherit;font-size:13px;font-weight:500;padding:7px 15px;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:2px;}
+.tab:hover{color:var(--ink);}
+.tab.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -3px 0 var(--marker);}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--depth);outline-offset:2px;}
+
+.bar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:18px;flex-wrap:wrap;}
+.lede{font-size:13.5px;color:var(--muted);margin:0;max-width:64ch;line-height:1.55;}
+.btn{font-family:inherit;font-size:13px;font-weight:600;padding:10px 20px;background:var(--ink);color:var(--paper);border:none;border-radius:2px;cursor:pointer;white-space:nowrap;}
+.btn:hover{background:#0D141F;}
+.btn[disabled]{opacity:.5;cursor:wait;}
+.notice{background:#F1EEDD;border-left:3px solid var(--marker);padding:11px 14px;font-size:12.5px;margin-bottom:16px;line-height:1.55;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px;}
+.item{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:13px 15px;}
+.meta{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-bottom:7px;}
+.mid{font-weight:600;color:var(--ink);}
+.plan{padding:1px 6px;border-radius:2px;font-weight:600;}
+.plan.free{background:#DFE1DA;color:#5A6069;}
+.plan.pro{background:#CFE0E6;color:#1F4A5A;}
+.plan.team{background:var(--marker);color:#4A3C00;}
+.quote{font-family:'Source Serif 4',Georgia,serif;font-size:14.5px;line-height:1.55;margin:0;}
+
+.theme{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:19px 21px;margin-bottom:11px;}
+.theme-top{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;}
+.theme-name{font-size:17.5px;font-weight:600;margin:0;letter-spacing:-.012em;}
+.theme-sum{font-size:13.5px;color:var(--muted);margin:5px 0 9px;max-width:56ch;line-height:1.5;}
+.tags{display:flex;gap:6px;flex-wrap:wrap;}
+.tag{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border:1px solid var(--line);border-radius:2px;color:var(--muted);}
+.tag.critical,.tag.high{border-color:var(--alert);color:var(--alert);font-weight:600;}
+.nums{display:flex;gap:22px;}
+.n-v{font-family:'IBM Plex Mono',monospace;font-size:18px;font-weight:600;}
+.n-v.accent{color:var(--depth);}
+.n-l{font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:2px;}
+
+.split{display:flex;height:5px;margin:15px 0 7px;border-radius:3px;overflow:hidden;background:var(--line);}
+.seg.free{background:#B6BAB0;}
+.seg.pro{background:var(--depth);}
+.seg.team{background:var(--marker);}
+.splitkey{display:flex;gap:15px;font-family:'IBM Plex Mono',monospace;font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);}
+.splitkey span{display:flex;align-items:center;gap:5px;}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;}
+.link{background:none;border:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--depth);cursor:pointer;padding:12px 0 0;text-decoration:underline;text-underline-offset:3px;}
+.evidence{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:11px;}
+.ev{border-left:2px solid var(--marker);padding-left:12px;}
+
+.askbar{display:flex;gap:9px;margin-bottom:12px;}
+.input{flex:1;font-family:inherit;font-size:14px;padding:11px 14px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px;}
+.chip{font-family:inherit;font-size:12px;padding:6px 12px;background:transparent;border:1px solid var(--line);border-radius:14px;color:var(--muted);cursor:pointer;}
+.chip:hover{border-color:var(--ink);color:var(--ink);}
+.answer{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:18px 20px;margin-bottom:11px;}
+.q{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:9px;}
+.a{font-size:14.5px;line-height:1.65;margin:0 0 15px;}
+.cited{border-top:1px solid var(--line);padding-top:13px;display:grid;gap:11px;}
+.cited-l{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);}
+
+table{width:100%;border-collapse:collapse;margin-bottom:26px;font-size:13.5px;}
+th{text-align:left;font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:500;padding:0 10px 9px;border-bottom:2px solid var(--ink);vertical-align:bottom;}
+th s{display:block;font-size:8.5px;opacity:.65;letter-spacing:.06em;text-decoration:none;}
+td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top;}
+.rank{font-family:'IBM Plex Mono',monospace;font-size:15px;font-weight:600;color:var(--muted);}
+.tname{font-weight:600;font-size:14.5px;}
+.trat{font-size:12.5px;color:var(--muted);margin-top:4px;max-width:44ch;line-height:1.5;}
+.tdnum{font-family:'IBM Plex Mono',monospace;}
+.score{font-family:'IBM Plex Mono',monospace;font-size:17px;font-weight:600;color:var(--depth);}
+.sel,.numin{font-family:'IBM Plex Mono',monospace;font-size:13px;padding:5px 7px;border:1px solid var(--line);border-radius:2px;background:var(--paper);color:var(--ink);width:64px;}
+
+.not{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--ink);border-radius:3px;padding:19px 21px;margin-bottom:22px;}
+.not h3,.export h3{font-size:15.5px;font-weight:600;margin:0;}
+.not p.s,.export p.s{font-size:12.5px;color:var(--muted);margin:4px 0 14px;}
+.not-row{display:flex;gap:16px;padding:9px 0;border-top:1px solid var(--line);flex-wrap:wrap;}
+.not-name{font-weight:600;font-size:13.5px;min-width:170px;}
+.not-why{font-size:13px;color:var(--muted);flex:1;}
+.export{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:19px 21px;}
+pre{font-family:'IBM Plex Mono',monospace;font-size:11.5px;line-height:1.65;background:var(--ink);color:#DDE2E0;padding:17px;border-radius:2px;overflow-x:auto;white-space:pre-wrap;margin:0;}
+
+.empty{text-align:center;padding:56px 20px;border:1px dashed var(--line);border-radius:3px;}
+.empty b{display:block;font-size:16px;}
+.empty span{display:block;font-size:13px;color:var(--muted);margin:6px 0 18px;}
+
+footer{border-top:1px solid var(--line);padding:34px 0 60px;}
+footer p{font-size:12.5px;color:var(--muted);line-height:1.65;max-width:72ch;margin:0 0 9px;}
+
+@media (max-width:860px){
+  .demo{grid-template-columns:1fr;gap:20px;}
+  .arrow{transform:rotate(90deg);height:26px;}
+  .strip-grid{grid-template-columns:1fr;gap:24px;}
+}
+@media (prefers-reduced-motion:reduce){ .voice,.verdict{animation:none;opacity:1;} }
+</style>
+</head>
+<body>
+
+<div class="top"><div class="wrap">
+  <div class="logo"><i></i>VoC Copilot</div>
+  <nav class="topnav"><a href="#thesis">The gap</a><a href="#tool">Try it</a></nav>
+</div></div>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Customer feedback → roadmap decision</div>
+  <h1>Every tool tells you what customers said. <em class="mark">None tell you what to do.</em></h1>
+  <p class="sub">VoC Copilot reads your feedback and produces a prioritised, scored, fully cited roadmap recommendation — including what you are deliberately not building, and why.</p>
+
+  <div class="demo">
+    <div>
+      <div class="col-label">What comes in</div>
+      <div class="voices" id="heroVoices"></div>
+    </div>
+    <div class="arrow">→</div>
+    <div>
+      <div class="col-label">What goes out</div>
+      <div class="verdict">
+        <div class="vlab">Priority 1 · Q3</div>
+        <h3>Fix cross-device sync</h3>
+        <div class="vrow">
+          <div><div class="vn">8</div><div class="vl">mentions</div></div>
+          <div><div class="vn amber">$122</div><div class="vl">mrr affected</div></div>
+          <div><div class="vn">63%</div><div class="vl">on paid tiers</div></div>
+        </div>
+        <p>Concentrated in Pro and Team accounts — the users paying specifically for multi-device. Two renewal risks cite it directly.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="strip" id="thesis"><div class="wrap">
+  <div class="eyebrow">Why this exists</div>
+  <div class="strip-grid">
+    <div><div class="num">01</div><h4>Theme detection is free now</h4>
+      <p>Clustering feedback used to need a proprietary NLP team. Any engineer can do it in a weekend with a model API. When the core capability is a commodity, it cannot be the product.</p></div>
+    <div><div class="num">02</div><h4>Counts are not impact</h4>
+      <p>400 mentions from free users and 30 from the accounts carrying 40% of revenue are not the same signal. Reach and revenue exposure are computed from your data here — never guessed by a model.</p></div>
+    <div><div class="num">03</div><h4>You have to defend it</h4>
+      <p>A PM is judged on the prioritisation call, not the dashboard. Every claim traces back to the raw customer voices behind it in one click, because unciteable claims lose roadmap meetings.</p></div>
+  </div>
+</div></section>
+
+<section class="tool" id="tool"><div class="wrap">
+  <div class="toolhead">
+    <div><div class="eyebrow">Live prototype</div><h2>Tempo — Q3 planning corpus</h2></div>
+    <div class="stats">
+      <div><div class="stat-v" id="sN">—</div><div class="stat-l">items</div></div>
+      <div><div class="stat-v" id="sC">—</div><div class="stat-l">channels</div></div>
+      <div><div class="stat-v" id="sM">—</div><div class="stat-l">mrr represented</div></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <button class="tab on" data-v="corpus">Corpus</button>
+    <button class="tab" data-v="themes">Themes</button>
+    <button class="tab" data-v="ask">Ask</button>
+    <button class="tab" data-v="decision">Decision</button>
+  </div>
+  <div id="notice"></div>
+  <div id="view"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <p><strong>Honest notes.</strong> The corpus is 56 synthetic feedback items for a fictional habit-tracking app, written to contain realistic overlapping themes. The personas behind this product come from secondary research and have not been validated with primary interviews — the biggest open risk in the project.</p>
+  <p>Theme extraction, natural-language answers and score estimation run against a live model when one is reachable. When it is not, the prototype falls back to a pre-computed analysis so the demo still runs end to end. Reach, revenue exposure and RICE arithmetic are always computed in code, never by a model.</p>
+</div></footer>
+
+<script>
+var USER_BASE=42000;
+var SEED=[
+{id:1,src:"App Store",date:"2026-07-24",plan:"Pro",mrr:8,rating:2,text:"Sync between my phone and iPad just stops working. I log a habit on one and it never shows on the other. Been happening for three weeks."},
+{id:2,src:"Zendesk",date:"2026-07-23",plan:"Pro",mrr:8,rating:null,text:"My data is out of sync across devices again. I pay for Pro specifically for multi-device. Please fix or refund."},
+{id:3,src:"Play Store",date:"2026-07-22",plan:"Free",mrr:0,rating:3,text:"Decent app but I lost my whole streak because of a sync glitch. Devastating honestly."},
+{id:4,src:"Discord",date:"2026-07-21",plan:"Pro",mrr:8,rating:null,text:"anyone else having sync issues? my watch entries never make it to the phone app"},
+{id:5,src:"App Store",date:"2026-07-20",plan:"Pro",mrr:8,rating:1,text:"Two devices, two different sets of data. This is the core feature I paid for and it is broken."},
+{id:6,src:"NPS",date:"2026-07-19",plan:"Team",mrr:45,rating:null,text:"Would score higher but our team's data desyncs constantly. Half our accountability group sees stale numbers."},
+{id:7,src:"Zendesk",date:"2026-07-18",plan:"Team",mrr:45,rating:null,text:"Sync failure across our workspace. Six of our eight members are affected. This is blocking our weekly review."},
+{id:8,src:"App Store",date:"2026-07-17",plan:"Free",mrr:0,rating:2,text:"Sync is unreliable. Had to manually re-enter a week of data."},
+{id:9,src:"App Store",date:"2026-07-24",plan:"Free",mrr:0,rating:4,text:"Love the app but PLEASE add Apple Watch support. Logging from my wrist is the whole reason I would upgrade."},
+{id:10,src:"Discord",date:"2026-07-23",plan:"Free",mrr:0,rating:null,text:"watch app when?? been asking for a year"},
+{id:11,src:"Play Store",date:"2026-07-21",plan:"Free",mrr:0,rating:4,text:"Needs Wear OS support. Every competitor has it."},
+{id:12,src:"NPS",date:"2026-07-20",plan:"Pro",mrr:8,rating:null,text:"Great app. Would be a 10 with a watch companion."},
+{id:13,src:"App Store",date:"2026-07-18",plan:"Free",mrr:0,rating:3,text:"No wearable integration in 2026 is a strange gap. I would pay for Pro immediately if the watch app existed."},
+{id:14,src:"Discord",date:"2026-07-16",plan:"Pro",mrr:8,rating:null,text:"the lack of watch support is the only reason I still keep a second habit app installed"},
+{id:15,src:"Zendesk",date:"2026-07-15",plan:"Free",mrr:0,rating:null,text:"Is Apple Watch on the roadmap? Considering switching to a competitor that has it."},
+{id:16,src:"App Store",date:"2026-07-25",plan:"Pro",mrr:8,rating:2,text:"Missing one day wipes a 180 day streak to zero. That is not motivating, it is crushing. I nearly deleted the app."},
+{id:17,src:"Play Store",date:"2026-07-23",plan:"Free",mrr:0,rating:2,text:"The all-or-nothing streak system made me quit for two months. One sick day should not erase six months of work."},
+{id:18,src:"Discord",date:"2026-07-22",plan:"Pro",mrr:8,rating:null,text:"can we please get streak freezes. i travel for work and lose everything every trip"},
+{id:19,src:"NPS",date:"2026-07-21",plan:"Pro",mrr:8,rating:null,text:"The streak mechanic causes more anxiety than motivation. I would like a way to protect a streak."},
+{id:20,src:"App Store",date:"2026-07-19",plan:"Free",mrr:0,rating:3,text:"Streak resets are brutal. Give us a rest day allowance like other apps do."},
+{id:21,src:"Zendesk",date:"2026-07-17",plan:"Pro",mrr:8,rating:null,text:"Can you manually restore my streak? I was away for two days and lost 240 days of progress."},
+{id:22,src:"Discord",date:"2026-07-14",plan:"Free",mrr:0,rating:null,text:"streak system is too punishing, made me stop using it entirely"},
+{id:23,src:"App Store",date:"2026-07-12",plan:"Pro",mrr:8,rating:3,text:"Please add streak freezes or vacation mode. Losing everything for one missed day feels punitive."},
+{id:24,src:"App Store",date:"2026-07-24",plan:"Free",mrr:0,rating:2,text:"The paywall appears three screens into onboarding before I have even used anything. Aggressive and off-putting."},
+{id:25,src:"Play Store",date:"2026-07-22",plan:"Free",mrr:0,rating:2,text:"8 dollars a month for a habit tracker is steep. There are free alternatives that do most of this."},
+{id:26,src:"NPS",date:"2026-07-20",plan:"Free",mrr:0,rating:null,text:"Good product, priced above what I think a habit app is worth."},
+{id:27,src:"Discord",date:"2026-07-19",plan:"Free",mrr:0,rating:null,text:"would happily pay a one time fee, monthly subscription for this feels like too much"},
+{id:28,src:"App Store",date:"2026-07-16",plan:"Free",mrr:0,rating:3,text:"Wish there was an annual plan discount or a lifetime option. Monthly adds up."},
+{id:29,src:"Zendesk",date:"2026-07-13",plan:"Pro",mrr:8,rating:null,text:"Cancelling — the price went up and I do not use enough of the Pro features to justify it."},
+{id:30,src:"App Store",date:"2026-07-25",plan:"Pro",mrr:8,rating:2,text:"Home screen widget is stuck showing yesterday's data. Have to open the app to force it to refresh."},
+{id:31,src:"Play Store",date:"2026-07-23",plan:"Free",mrr:0,rating:3,text:"Widget does not update. Kind of defeats the purpose of a widget."},
+{id:32,src:"Discord",date:"2026-07-21",plan:"Pro",mrr:8,rating:null,text:"widget refresh is broken since the last update, anyone got a fix"},
+{id:33,src:"Zendesk",date:"2026-07-19",plan:"Pro",mrr:8,rating:null,text:"The lock screen widget shows incorrect completion counts. Tried reinstalling, no change."},
+{id:34,src:"App Store",date:"2026-07-15",plan:"Free",mrr:0,rating:2,text:"Widget is permanently frozen on old data. Please fix."},
+{id:35,src:"App Store",date:"2026-07-22",plan:"Free",mrr:0,rating:3,text:"Setup took me fifteen minutes and I still was not sure what a track was versus a habit. Confusing terminology."},
+{id:36,src:"NPS",date:"2026-07-20",plan:"Free",mrr:0,rating:null,text:"Onboarding asked me a dozen questions before letting me do anything. I almost gave up."},
+{id:37,src:"Play Store",date:"2026-07-18",plan:"Free",mrr:0,rating:3,text:"Too many steps to get started. Just let me add a habit and figure the rest out later."},
+{id:38,src:"Zendesk",date:"2026-07-16",plan:"Free",mrr:0,rating:null,text:"I cannot work out how to set up a habit that repeats twice a week. The setup flow is not clear."},
+{id:39,src:"Discord",date:"2026-07-11",plan:"Free",mrr:0,rating:null,text:"took me ages to understand the difference between goals and habits during setup"},
+{id:40,src:"Zendesk",date:"2026-07-24",plan:"Team",mrr:45,rating:null,text:"We need CSV export for our team's quarterly reporting. Currently copying numbers by hand into a spreadsheet."},
+{id:41,src:"NPS",date:"2026-07-21",plan:"Team",mrr:45,rating:null,text:"No data export is a real gap for us. We cannot get our own data out of the product."},
+{id:42,src:"Zendesk",date:"2026-07-18",plan:"Team",mrr:45,rating:null,text:"Requesting an export API. Our ops team needs to pull completion data into our internal dashboard."},
+{id:43,src:"Discord",date:"2026-07-15",plan:"Pro",mrr:8,rating:null,text:"would love csv export, i want to graph my own trends"},
+{id:44,src:"Zendesk",date:"2026-07-12",plan:"Team",mrr:45,rating:null,text:"Evaluating renewal. Lack of export is the main blocker raised by our team lead."},
+{id:45,src:"App Store",date:"2026-07-23",plan:"Pro",mrr:8,rating:2,text:"App drains my battery noticeably. 12% overnight with nothing running."},
+{id:46,src:"Play Store",date:"2026-07-20",plan:"Free",mrr:0,rating:2,text:"Sluggish. Takes four or five seconds to open on my Pixel."},
+{id:47,src:"Discord",date:"2026-07-17",plan:"Free",mrr:0,rating:null,text:"app has gotten noticeably slower over the last few releases"},
+{id:48,src:"App Store",date:"2026-07-14",plan:"Pro",mrr:8,rating:3,text:"Performance has degraded. Scrolling the history view stutters badly once you have a few months of data."},
+{id:49,src:"App Store",date:"2026-07-25",plan:"Pro",mrr:8,rating:5,text:"Best habit tracker I have used. The daily review screen is genuinely well designed."},
+{id:50,src:"NPS",date:"2026-07-22",plan:"Pro",mrr:8,rating:null,text:"Really like it. Clean, fast to log, does not nag me. Recommended it to two friends."},
+{id:51,src:"Play Store",date:"2026-07-19",plan:"Free",mrr:0,rating:5,text:"Simple and it works. Exactly what I wanted."},
+{id:52,src:"Discord",date:"2026-07-16",plan:"Team",mrr:45,rating:null,text:"our accountability group has stuck with this for eight months, that says something"},
+{id:53,src:"App Store",date:"2026-07-13",plan:"Free",mrr:0,rating:4,text:"Good app overall. A few rough edges but I use it daily."},
+{id:54,src:"NPS",date:"2026-07-11",plan:"Pro",mrr:8,rating:null,text:"The reminder system is the best I have tried. Actually gets me to do the thing."},
+{id:55,src:"Zendesk",date:"2026-07-10",plan:"Pro",mrr:8,rating:null,text:"Just wanted to say the recent redesign of the stats page is a big improvement. Thanks."},
+{id:56,src:"App Store",date:"2026-07-09",plan:"Team",mrr:45,rating:4,text:"Works well for our small team. Would be five stars with export and better sync."}
+];
+
+var FALLBACK_THEMES=[
+{name:"Cross-device sync failures",summary:"Data fails to propagate between devices, and paying users cite it as the feature they bought.",type:"bug",severity:"critical",evidence:[1,2,3,4,5,6,7,8]},
+{name:"No wearable support",summary:"Repeated requests for Apple Watch and Wear OS companions, several tied to upgrade intent.",type:"feature",severity:"medium",evidence:[9,10,11,12,13,14,15]},
+{name:"Punishing streak resets",summary:"All-or-nothing streaks erase months of progress after a single miss, driving churn.",type:"ux",severity:"high",evidence:[16,17,18,19,20,21,22,23]},
+{name:"Subscription price resistance",summary:"Free users find the monthly price high and the paywall placement too early in onboarding.",type:"pricing",severity:"medium",evidence:[24,25,26,27,28,29]},
+{name:"Widget fails to refresh",summary:"Home and lock screen widgets show stale data until the app is opened manually.",type:"bug",severity:"high",evidence:[30,31,32,33,34]},
+{name:"Onboarding long and unclear",summary:"Setup is lengthy and the habit versus goal terminology confuses new users.",type:"ux",severity:"medium",evidence:[35,36,37,38,39]},
+{name:"No data export",summary:"Team accounts cannot extract their own data, and it is being raised as a renewal blocker.",type:"feature",severity:"high",evidence:[40,41,42,43,44]},
+{name:"Performance and battery drain",summary:"Slow launches, stuttering history view and noticeable overnight battery consumption.",type:"performance",severity:"medium",evidence:[45,46,47,48]},
+{name:"Positive sentiment",summary:"Consistent praise for logging speed, reminders and the redesigned stats page.",type:"praise",severity:"low",evidence:[49,50,51,52,53,54,55,56]}
+];
+var FALLBACK_SCORES=[
+{i:0,confidence:1,effort:2,rationale:"Highest revenue exposure and a broken core promise to paying tiers — a defect in the thing Pro is sold on."},
+{i:1,confidence:0.8,effort:4,rationale:"Real upgrade intent attached, but it is net-new surface area across two platforms."},
+{i:2,confidence:0.8,effort:1.5,rationale:"Cheap to change and directly implicated in churn language; streak freezes are a well-understood pattern."},
+{i:3,confidence:0.5,effort:1,rationale:"Concentrated in free users whose willingness to pay is unproven; test paywall placement before touching price."},
+{i:4,confidence:1,effort:0.5,rationale:"Small contained defect with clear reproduction steps and disproportionate visibility."},
+{i:5,confidence:0.8,effort:2,rationale:"Affects activation for every new user, but no revenue signal in the corpus to size it."},
+{i:6,confidence:1,effort:1.5,rationale:"Raised explicitly as a renewal blocker by the highest-MRR segment in the corpus."},
+{i:7,confidence:0.8,effort:3,rationale:"Steady low-level complaint; needs profiling work before scope can be estimated honestly."},
+{i:8,confidence:1,effort:0.5,rationale:"No action required — retain as evidence of what not to regress."}
+];
+var FALLBACK_NOTDOING=[
+{i:3,why:"Signal comes almost entirely from free users; test paywall timing before repricing."},
+{i:1,why:"High effort across two platforms with no revenue currently at risk — revisit once sync is stable."},
+{i:7,why:"Cannot be scoped responsibly until engineering profiles the history view."}
+];
+
+var view="corpus",themes=null,openTheme=null,busy=null,answers=[],rec=null,overrides={};
+var $=function(s){return document.querySelector(s);};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var TYPE_LABEL={bug:"Bug",feature:"Feature request",ux:"UX friction",pricing:"Pricing objection",performance:"Performance",praise:"Positive"};
+var totalMrr=SEED.reduce(function(s,c){return s+c.mrr;},0);
+var channels=Object.keys(SEED.reduce(function(a,c){a[c.src]=1;return a;},{})).length;
+
+function impactFromShare(x){return x>.25?3:x>.15?2:x>.08?1:x>.03?.5:.25;}
+function computeStats(ids){
+  var items=SEED.filter(function(c){return ids.indexOf(c.id)>-1;});
+  var affected=items.reduce(function(s,c){return s+c.mrr;},0);
+  var share=affected/(totalMrr||1);
+  var byPlan={Free:0,Pro:0,Team:0};
+  items.forEach(function(i){byPlan[i.plan]++;});
+  return{count:items.length,reachK:+((items.length/SEED.length*USER_BASE)/1000).toFixed(1),
+    affected:affected,share:share,impact:impactFromShare(share),byPlan:byPlan,items:items};
+}
+var STOP={the:1,and:1,for:1,with:1,too:1,not:1};
+function kw(name){return name.toLowerCase().split(/[^a-z]+/).filter(function(w){return w.length>3&&!STOP[w];});}
+function hl(text,keys){
+  if(!keys||!keys.length)return esc(text);
+  return esc(text).replace(new RegExp("("+keys.join("|")+")","gi"),'<span class="mark">$1</span>');
+}
+
+/* Tries your own serverless proxy first (deployed), then the direct
+   endpoint (inside Claude). If both fail, callers fall back to the
+   pre-computed analysis so the demo always completes. */
+var ENDPOINTS=["/api/chat","https://api.anthropic.com/v1/messages"];
+function callClaude(prompt){
+  var body=JSON.stringify({model:"claude-sonnet-4-6",max_tokens:1000,messages:[{role:"user",content:prompt}]});
+  function attempt(i){
+    if(i>=ENDPOINTS.length)return Promise.reject(new Error("no endpoint reachable"));
+    return fetch(ENDPOINTS[i],{method:"POST",headers:{"Content-Type":"application/json"},body:body})
+      .then(function(r){if(!r.ok)throw new Error(r.status);return r.json();})
+      .then(function(d){return d.content.filter(function(b){return b.type==="text";}).map(function(b){return b.text;}).join("\n");})
+      .catch(function(){return attempt(i+1);});
+  }
+  return attempt(0);
+}
+function parseJSON(raw){
+  var c=raw.replace(/```json/g,"").replace(/```/g,"").trim();
+  var s=c.search(/[\[{]/),e=Math.max(c.lastIndexOf("]"),c.lastIndexOf("}"));
+  return JSON.parse(c.slice(s,e+1));
+}
+function setNotice(m){$("#notice").innerHTML=m?'<div class="notice">'+m+"</div>":"";}
+
+function extractThemes(){
+  busy="themes";render();
+  var lines=SEED.map(function(c){return c.id+"|"+c.plan+"|"+c.text;}).join("\n");
+  var prompt="You are analysing customer feedback for Tempo, a habit-tracking app.\n\n"+
+    "Cluster the feedback below into 6-8 distinct themes. Assign EVERY id to exactly one theme.\n\n"+
+    "Return ONLY a JSON array, no markdown fences, no preamble. Be terse.\n"+
+    'Each object: {"name": string (max 5 words), "summary": string (ONE short sentence), "type": "bug"|"feature"|"ux"|"pricing"|"performance"|"praise", "severity": "critical"|"high"|"medium"|"low", "evidence": array of integer ids}\n\n'+
+    "FEEDBACK (id|plan|text):\n"+lines;
+  callClaude(prompt).then(function(r){themes=parseJSON(r);setNotice("");})
+  .catch(function(){
+    themes=FALLBACK_THEMES;
+    setNotice("<strong>Offline mode.</strong> The model was not reachable, so this is the pre-computed analysis. Reach, revenue exposure and RICE arithmetic are computed in code either way — those numbers are identical.");
+  }).then(function(){busy=null;view="themes";syncTabs();render();});
+}
+
+function ask(q){
+  if(!q||!q.trim())return;
+  busy="ask";render();
+  var lines=SEED.map(function(c){return c.id+"|"+c.plan+"|$"+c.mrr+"|"+c.text;}).join("\n");
+  var prompt="Answer the question using ONLY the customer feedback below.\n\nRules:\n"+
+    "- Cite supporting feedback ids inline like [12] or [12,14].\n"+
+    "- If the feedback does not contain enough information to answer, say so plainly and do not speculate.\n"+
+    "- Maximum 4 sentences.\n\nQUESTION: "+q+"\n\nFEEDBACK (id|plan|mrr|text):\n"+lines;
+  callClaude(prompt).then(function(text){
+    var nums=(text.match(/\d+/g)||[]).map(Number).filter(function(n){return SEED.some(function(c){return c.id===n;});});
+    answers.unshift({q:q,text:text,cited:nums.filter(function(v,i,a){return a.indexOf(v)===i;})});
+  }).catch(function(){
+    var keys=q.toLowerCase().split(/[^a-z]+/).filter(function(w){return w.length>4;});
+    var hits=SEED.filter(function(c){return keys.some(function(k){return c.text.toLowerCase().indexOf(k)>-1;});}).slice(0,6);
+    answers.unshift({q:q,
+      text:hits.length?"Offline mode — keyword match only, not a real answer. "+hits.length+" items mention these terms; the cited feedback is below to read directly."
+                      :"Offline mode — nothing in the corpus matches these terms. The model is not reachable, so this is a keyword search rather than an answer.",
+      cited:hits.map(function(h){return h.id;})});
+  }).then(function(){busy=null;render();});
+}
+
+function recommend(){
+  busy="rec";render();
+  var enriched=themes.map(function(t){var o={};for(var k in t)o[k]=t[k];o.stats=computeStats(t.evidence);return o;});
+  var summary=enriched.map(function(t,i){return i+". "+t.name+" ["+t.type+"/"+t.severity+"] mentions="+t.stats.count+" MRR=$"+t.stats.affected+" share="+Math.round(t.stats.share*100)+"%";}).join("\n");
+  var prompt="You are advising a product manager at Tempo (habit-tracking app) on next quarter's roadmap.\n\n"+
+    "For each theme, estimate Confidence and Effort and write a one-sentence rationale. Then pick which themes to explicitly NOT do this cycle.\n\n"+
+    'Return ONLY JSON, no fences, terse:\n{"scores":[{"i":index,"confidence":0.5|0.8|1.0,"effort":person-months 0.5-6,"rationale":"one sentence"}],"notDoing":[{"i":index,"why":"one short sentence"}]}\n\n'+
+    "THEMES:\n"+summary;
+  callClaude(prompt).then(function(r){return parseJSON(r);})
+  .catch(function(){
+    setNotice("<strong>Offline mode.</strong> Confidence, effort and rationale are pre-computed. Reach, revenue exposure and RICE arithmetic are calculated in code regardless.");
+    return{scores:FALLBACK_SCORES,notDoing:FALLBACK_NOTDOING};
+  }).then(function(parsed){
+    var scored=enriched.map(function(t,i){
+      var s=(parsed.scores||[]).filter(function(x){return x.i===i;})[0]||{confidence:.8,effort:2,rationale:""};
+      var o={};for(var k in t)o[k]=t[k];
+      o.confidence=s.confidence;o.effort=s.effort;o.rationale=s.rationale||"";return o;
+    });
+    rec={scored:scored,notDoing:parsed.notDoing||[]};
+    busy=null;view="decision";syncTabs();render();
+  });
+}
+
+function rice(t,i){
+  var conf=overrides["c"+i]!=null?overrides["c"+i]:t.confidence;
+  var eff=overrides["e"+i]!=null?overrides["e"+i]:t.effort;
+  return{conf:conf,eff:eff,score:+((t.stats.reachK*t.stats.impact*conf)/eff).toFixed(1)};
+}
+
+function itemCard(c,keys){
+  return'<article class="item"><div class="meta"><span class="mid">#'+c.id+'</span><span>'+c.src+'</span>'+
+    '<span class="plan '+c.plan.toLowerCase()+'">'+c.plan+"</span>"+(c.rating?"<span>"+Array(c.rating+1).join("★")+"</span>":"")+
+    '</div><p class="quote">'+hl(c.text,keys)+"</p></article>";
+}
+function evCard(c,keys){
+  return'<div class="ev"><div class="meta"><span class="mid">#'+c.id+'</span><span>'+c.src+'</span>'+
+    '<span class="plan '+c.plan.toLowerCase()+'">'+c.plan+"</span><span>"+c.date+"</span></div>"+
+    '<p class="quote">'+hl(c.text,keys)+"</p></div>";
+}
+
+function render(){
+  var v=$("#view");
+
+  if(view==="corpus"){
+    v.innerHTML='<div class="bar"><p class="lede">Raw feedback from five channels. Nothing has been interpreted yet.</p>'+
+      '<button class="btn" id="go"'+(busy?" disabled":"")+">"+(busy==="themes"?"Reading everything…":"Extract themes")+"</button></div>"+
+      '<div class="grid">'+SEED.map(function(c){return itemCard(c);}).join("")+"</div>";
+    $("#go").onclick=extractThemes;
+  }
+
+  if(view==="themes"){
+    if(!themes){
+      v.innerHTML='<div class="empty"><b>No themes yet.</b><span>Run extraction on the corpus to cluster it.</span>'+
+        '<button class="btn" id="go"'+(busy?" disabled":"")+">"+(busy==="themes"?"Reading everything…":"Extract themes")+"</button></div>";
+      $("#go").onclick=extractThemes;return;
+    }
+    var list=themes.map(function(t,idx){var o={};for(var k in t)o[k]=t[k];o.idx=idx;o.stats=computeStats(t.evidence);return o;})
+      .sort(function(a,b){return b.stats.affected-a.stats.affected;});
+    v.innerHTML='<div class="bar"><p class="lede">Reach and revenue exposure are computed from the corpus, not estimated by the model.</p>'+
+      '<button class="btn" id="rec"'+(busy?" disabled":"")+">"+(busy==="rec"?"Scoring…":"Build recommendation")+"</button></div>"+
+      list.map(function(t){
+        var keys=kw(t.name),on=openTheme===t.idx;
+        var segs=["Free","Pro","Team"].map(function(p){
+          var w=t.stats.count?t.stats.byPlan[p]/t.stats.count*100:0;
+          return w>0?'<div class="seg '+p.toLowerCase()+'" style="width:'+w+'%"></div>':"";}).join("");
+        return'<article class="theme"><div class="theme-top"><div>'+
+          '<h3 class="theme-name">'+esc(t.name)+"</h3>"+
+          '<p class="theme-sum">'+esc(t.summary)+"</p>"+
+          '<div class="tags"><span class="tag">'+(TYPE_LABEL[t.type]||t.type)+'</span><span class="tag '+t.severity+'">'+t.severity+"</span></div></div>"+
+          '<div class="nums">'+
+            '<div><div class="n-v">'+t.stats.count+'</div><div class="n-l">mentions</div></div>'+
+            '<div><div class="n-v accent">$'+t.stats.affected+'</div><div class="n-l">mrr affected</div></div>'+
+            '<div><div class="n-v">'+Math.round(t.stats.share*100)+'%</div><div class="n-l">of corpus mrr</div></div>'+
+          "</div></div>"+
+          '<div class="split">'+segs+"</div>"+
+          '<div class="splitkey">'+["Free","Pro","Team"].map(function(p){
+            return'<span><i class="dot seg '+p.toLowerCase()+'"></i>'+p+" "+t.stats.byPlan[p]+"</span>";}).join("")+"</div>"+
+          '<button class="link" data-open="'+t.idx+'">'+(on?"Hide the evidence":"See the evidence — "+t.stats.count+" voices")+"</button>"+
+          (on?'<div class="evidence">'+t.stats.items.map(function(i){return evCard(i,keys);}).join("")+"</div>":"")+
+        "</article>";
+      }).join("");
+    $("#rec").onclick=recommend;
+    Array.prototype.forEach.call(v.querySelectorAll("[data-open]"),function(b){
+      b.onclick=function(){var i=+b.getAttribute("data-open");openTheme=openTheme===i?null:i;render();};
+    });
+  }
+
+  if(view==="ask"){
+    v.innerHTML='<p class="lede" style="margin-bottom:14px">Ask anything about the corpus. Answers cite the feedback behind them — and say so plainly when the data cannot support an answer.</p>'+
+      '<div class="askbar"><input class="input" id="q" placeholder="What are paying users unhappy about?">'+
+      '<button class="btn" id="ab"'+(busy?" disabled":"")+">"+(busy==="ask"?"Reading…":"Ask")+"</button></div>"+
+      '<div class="chips">'+["Which complaints come from Team accounts?","What would make free users upgrade?","Is the pricing a real problem?","What is the average session length?"]
+        .map(function(s){return'<button class="chip">'+s+"</button>";}).join("")+"</div>"+
+      answers.map(function(a){
+        return'<div class="answer"><div class="q">'+esc(a.q)+'</div><p class="a">'+esc(a.text)+"</p>"+
+          (a.cited.length?'<div class="cited"><div class="cited-l">Cited</div>'+
+            SEED.filter(function(c){return a.cited.indexOf(c.id)>-1;}).map(function(c){return evCard(c);}).join("")+"</div>":"")+"</div>";
+      }).join("");
+    var q=$("#q");
+    $("#ab").onclick=function(){ask(q.value);};
+    q.onkeydown=function(e){if(e.key==="Enter")ask(q.value);};
+    Array.prototype.forEach.call(v.querySelectorAll(".chip"),function(c){
+      c.onclick=function(){q.value=c.textContent;q.focus();};
+    });
+  }
+
+  if(view==="decision"){
+    if(!rec){
+      v.innerHTML='<div class="empty"><b>No recommendation yet.</b><span>Extract themes first, then build the recommendation.</span>'+
+        '<button class="btn" id="go"'+(busy?" disabled":"")+">"+(themes?"Build recommendation":"Extract themes")+"</button></div>";
+      $("#go").onclick=themes?recommend:extractThemes;return;
+    }
+    var ranked=rec.scored.map(function(t,i){var o={};for(var k in t)o[k]=t[k];o.i=i;
+      var r=rice(t,i);o.conf=r.conf;o.eff=r.eff;o.score=r.score;return o;})
+      .sort(function(a,b){return b.score-a.score;});
+    v.innerHTML='<p class="lede" style="margin-bottom:18px">Reach and Impact are computed from your data. Confidence and Effort are estimates — <strong>change them.</strong> Effort in particular belongs to engineering, not to this tool.</p>'+
+      "<table><thead><tr><th>#</th><th>Theme</th><th>Reach<s>k users</s></th><th>Impact</th><th>Conf.<s>editable</s></th><th>Effort<s>editable</s></th><th>RICE</th></tr></thead><tbody>"+
+      ranked.map(function(t,n){
+        return"<tr><td class='rank'>"+(n+1)+"</td>"+
+          "<td><div class='tname'>"+esc(t.name)+"</div><div class='trat'>"+esc(t.rationale)+"</div></td>"+
+          "<td class='tdnum'>"+t.stats.reachK+"</td><td class='tdnum'>"+t.stats.impact+"</td>"+
+          "<td><select class='sel' data-conf='"+t.i+"'>"+[.5,.8,1].map(function(x){
+            return"<option value='"+x+"'"+(x===t.conf?" selected":"")+">"+x.toFixed(1)+"</option>";}).join("")+"</select></td>"+
+          "<td><input class='numin' type='number' step='0.5' min='0.5' value='"+t.eff+"' data-eff='"+t.i+"'></td>"+
+          "<td class='score'>"+t.score+"</td></tr>";
+      }).join("")+"</tbody></table>"+
+      (rec.notDoing.length?'<div class="not"><h3>Not doing this cycle</h3><p class="s">Recorded so it is not relitigated in six weeks.</p>'+
+        rec.notDoing.map(function(n){
+          return'<div class="not-row"><span class="not-name">'+esc((rec.scored[n.i]||{}).name||"—")+'</span><span class="not-why">'+esc(n.why)+"</span></div>";
+        }).join("")+"</div>":"")+
+      '<div class="export"><h3>Export</h3><p class="s">Paste this into your planning doc. It has to survive the meeting without the tool open.</p><pre>'+esc(buildMd(ranked))+"</pre></div>";
+  }
+}
+
+function buildMd(ranked){
+  var L=["## Q3 roadmap recommendation — Tempo","",
+    "Derived from "+SEED.length+" pieces of customer feedback across "+channels+" channels, representing $"+totalMrr+" MRR.","",
+    "### Priority order","","| # | Theme | Mentions | MRR affected | RICE |","|---|---|---|---|---|"];
+  ranked.forEach(function(t,i){L.push("| "+(i+1)+" | "+t.name+" | "+t.stats.count+" | $"+t.stats.affected+" | "+t.score+" |");});
+  L.push("","### Rationale","");
+  ranked.forEach(function(t,i){L.push("**"+(i+1)+". "+t.name+"** — "+t.rationale+" Evidence: "+t.evidence.map(function(e){return"#"+e;}).join(", "));});
+  if(rec.notDoing.length){L.push("","### Not doing this cycle","");
+    rec.notDoing.forEach(function(n){L.push("- **"+((rec.scored[n.i]||{}).name||"—")+"** — "+n.why);});}
+  return L.join("\n");
+}
+
+function syncTabs(){
+  Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+    t.classList.toggle("on",t.getAttribute("data-v")===view);
+  });
+}
+
+document.addEventListener("change",function(e){
+  var t=e.target;
+  if(t.getAttribute&&t.getAttribute("data-conf")!=null){overrides["c"+t.getAttribute("data-conf")]=+t.value;render();}
+  if(t.getAttribute&&t.getAttribute("data-eff")!=null){overrides["e"+t.getAttribute("data-eff")]=Math.max(.5,+t.value||.5);render();}
+});
+
+$("#sN").textContent=SEED.length;
+$("#sC").textContent=channels;
+$("#sM").textContent="$"+totalMrr;
+Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){
+  t.onclick=function(){view=t.getAttribute("data-v");syncTabs();render();};
+});
+$("#heroVoices").innerHTML=[[1,"App Store"],[7,"Zendesk"],[5,"App Store"],[6,"NPS"]].map(function(pair,n){
+  var c=SEED.filter(function(x){return x.id===pair[0];})[0];
+  return'<div class="voice" style="animation-delay:'+(n*.13)+'s"><b>'+pair[1]+" · "+c.plan+"</b>"+esc(c.text.slice(0,105))+(c.text.length>105?"…":"")+"</div>";
+}).join("");
+render();
+</script>
+</body>
+</html>
